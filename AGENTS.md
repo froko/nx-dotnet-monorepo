@@ -148,6 +148,10 @@ For the publishable-library use case, every library has a `pack` target from the
 - Shared .NET defaults (`TargetFramework`, `Nullable`, `ImplicitUsings`, central
   `dist/` output) live in the root `Directory.Build.props` — do not duplicate
   them per project.
+- Code style and analyzer rules live in `.editorconfig` and are enforced during
+  build (`EnforceCodeStyleInBuild`, `GenerateDocumentationFile`). Public members
+  of non-test projects need XML doc comments (CS1591); C# files are UTF-8 with
+  BOM.
 - Test coverage settings are centralized in `coverage.runsettings`; the `test`
   target writes a Cobertura report to `dist/coverage/<project-name>`.
 - For .NET projects the `format` target runs `dotnet format` (writes fixes) and

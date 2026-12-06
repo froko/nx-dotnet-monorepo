@@ -20,5 +20,15 @@
       "cache": true
     }
   },
-  "plugins": ["@nx/dotnet"]
+  "plugins": [
+    {
+      "plugin": "@nx/dotnet",
+      "options": {
+        "restore": true
+      }
+    }
+  ],
+  "affected": {
+    "legacy": true
+  }
 }
