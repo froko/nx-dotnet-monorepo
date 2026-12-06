@@ -9,13 +9,13 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.40.0",
-    "astro": "^6.4.6",
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.4.14",
     "plantuml-encoder": "^1.4.0",
-    "sharp": "^0.35.1",
-    "unist-util-visit": "^5.1.0"
+    "sharp": "^0.35.6",
+    "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
-    "prettier-plugin-astro": "^0.14.1"
+    "prettier-plugin-astro": "^1.1.2"
   }
 }
