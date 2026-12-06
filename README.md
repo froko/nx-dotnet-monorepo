@@ -18,8 +18,8 @@ A solid starting point for your new Nx based mixed .NET/JavaScript MonoRepo.
 
 - [Node.js](https://nodejs.org/) (see `.nvmrc`)
 - [pnpm](https://pnpm.io/)
-- [.NET SDK 10.0+](https://dotnet.microsoft.com/) (required by the `@nx/dotnet`
-  plugin)
+- [.NET SDK 10.0](https://dotnet.microsoft.com/) (LTS, pinned in `global.json`;
+  required by the `@nx/dotnet` plugin)
 
 ## Getting Started
 
