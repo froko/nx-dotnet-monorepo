@@ -1,52 +1,69 @@
 # Dependencies
-node_modules
+node_modules/
+.pnpm-store/
 
 # Build outputs
-dist
-
-# .NET build artifacts
-[Aa]rtifacts
-bin/
-obj/
-[Tt]est[Rr]esults/
+dist/
+out/
+[Aa]rtifacts/
+[Bb]in/
+[Oo]bj/
+*.tsbuildinfo
 *.nupkg
+*.snupkg
+
+# Test & coverage
+coverage/
+TestResults/
+playwright-report/
+test-results/
+BenchmarkDotNet.Artifacts/
 
 # Editors
-.idea
-.vs
+.idea/
+.vs/
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
+!.vscode/*.code-snippets
 
 # User-specific files
 *.suo
 *.user
+*.rsuser
 
-# Tooling
+# Tooling / framework caches
 .nx/cache
 .nx/migrate-runs
 .nx/workspace-data
 .claude/worktrees
 .claude/settings.local.json
+.turbo/
 .eslintcache
-.astro
+.astro/
+.next/
+.svelte-kit/
+.angular/
+.vercel/
+.cache/
 
 # Logs
-logs
+logs/
 *.log
+npm-debug.log*
+yarn-error.log*
 .pnpm-debug.log*
 
-# dotenv environment variable files
+# Environment files
 .env
-.env.development.local
-.env.test.local
-.env.production.local
-.env.local
+.env.*
+!.env.example
 
 # OS
 .DS_Store
+._*
 Thumbs.db
 [Dd]esktop.ini
 $RECYCLE.BIN/

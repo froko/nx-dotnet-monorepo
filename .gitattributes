@@ -1,107 +1,92 @@
-# Common settings that generally should always be used with your language specific settings
-
-# Auto detect text files and perform LF normalization
-*          text=auto
-
-#
-# The above will handle all files NOT found below
-#
+# Normalize all text files to LF in the repo and working tree
+*                 text=auto eol=lf
 
 # Documents
-*.md       text diff=markdown linguist-detectable
-*.mdx      text diff=markdown linguist-detectable
+*.md              text diff=markdown
+*.mdx             text diff=markdown
+*.pdf             binary
 
 # Graphics
-*.png      binary
-*.jpg      binary
-*.jpeg     binary
-*.gif      binary
-*.tif      binary
-*.tiff     binary
-*.ico      binary
-*.webp     binary
+*.png             binary
+*.jpg             binary
+*.jpeg            binary
+*.gif             binary
+*.webp            binary
+*.avif            binary
+*.bmp             binary
+*.ico             binary
+*.tif             binary
+*.tiff            binary
+*.svg             text
 
-# Audio
-*.kar      binary
-*.m4a      binary
-*.mid      binary
-*.midi     binary
-*.mp3      binary
-*.ogg      binary
-*.ra       binary
-
-# Video
-*.3gpp     binary
-*.3gp      binary
-*.as       binary
-*.asf      binary
-*.asx      binary
-*.avi      binary
-*.fla      binary
-*.flv      binary
-*.m4v      binary
-*.mng      binary
-*.mov      binary
-*.mp4      binary
-*.mpeg     binary
-*.mpg      binary
-*.ogv      binary
-*.swc      binary
-*.swf      binary
-*.webm     binary
+# Audio / Video
+*.mp3             binary
+*.m4a             binary
+*.ogg             binary
+*.wav             binary
+*.flac            binary
+*.mid             binary
+*.midi            binary
+*.mp4             binary
+*.m4v             binary
+*.mov             binary
+*.webm            binary
+*.avi             binary
+*.mpeg            binary
+*.mpg             binary
+*.ogv             binary
 
 # Archives
-*.7z       binary
-*.gz       binary
-*.jar      binary
-*.rar      binary
-*.tar      binary
-*.zip      binary
+*.7z              binary
+*.gz              binary
+*.tar             binary
+*.zip             binary
+*.rar             binary
+*.jar             binary
 
 # Fonts
-*.ttf      binary
-*.eot      binary
-*.otf      binary
-*.woff     binary
-*.woff2    binary
+*.ttf             binary
+*.otf             binary
+*.eot             binary
+*.woff            binary
+*.woff2           binary
+
+# Binaries
+*.wasm            binary
+*.dll             binary
+*.exe             binary
 
 # Scripts
-*.sh       text eol=lf
-*.bat      text eol=crlf
-*.cmd      text eol=crlf
-*.ps1      text eol=crlf
-
-
-#
-# Web projets
-#
-*.css      text diff=css
-*.htm      text diff=html
-*.html     text diff=html
-*.scss     text diff=css
-*.xhtml    text diff=html
-
-package.json      text eol=lf
-pnpm-lock.yaml    text eol=lf -diff
-tsconfig.json     linguist-language=JSON-with-Comments
-
+*.sh              text eol=lf diff=bash
+*.bat             text eol=crlf
+*.cmd             text eol=crlf
+*.ps1             text eol=lf
 
 #
-# DotNet
+# Web projects
 #
-*.cs       text diff=csharp
-*.csproj   text eol=crlf
-*.fsproj   text eol=crlf
-*.sln      text eol=crlf
+*.css             text diff=css
+*.scss            text diff=css
+*.htm             text diff=html
+*.html            text diff=html
 
+package-lock.json linguist-generated
+pnpm-lock.yaml    linguist-generated
+yarn.lock         linguist-generated
+tsconfig*.json    linguist-language=JSON-with-Comments
+
+#
+# .NET
+#
+*.cs              text diff=csharp
+*.razor           text diff=html
+*.cshtml          text diff=html
+*.nupkg           binary
+*.snk             binary
+*.pfx             binary
 
 #
 # Misc
 #
-.husky/*            text eol=lf
-.vscode/*.json      linguist-language=JSON-with-Comments
-
-.devcontainer.json  linguist-language=JSON-with-Comments
-devcontainer.json   linguist-language=JSON-with-Comments
-
-CHANGELOG.md        export-ignore
+.vscode/*.json    linguist-language=JSON-with-Comments
+CHANGELOG.md      export-ignore
