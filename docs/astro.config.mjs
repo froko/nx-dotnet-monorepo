@@ -9,6 +9,11 @@ export default defineConfig({
   // fallback `.astro/` dir when outDir is outside cwd, which breaks image
   // optimization on a clean cache (e.g. in CI).
   outDir: './dist',
+  // Set by the Docs workflow (from actions/configure-pages) when deploying to
+  // GitHub Pages, e.g. https://<owner>.github.io and /<repository>.
+  // Unset for local development and CI builds.
+  site: process.env.DOCS_SITE || undefined,
+  base: process.env.DOCS_BASE_PATH || undefined,
   markdown: {
     remarkPlugins: [remarkPlantuml],
   },

@@ -62,17 +62,52 @@ state.
    `.csproj` files. If the user prefers a clean slate, delete the samples and
    scaffold fresh projects with the wrapper script instead.
 
-4. **Make libraries packable.** For each project under `packages/`, set the
-   NuGet metadata (`PackageId`, `Authors`, `Description`, …) and ensure
-   `<IsPackable>true</IsPackable>` (the default for class libraries; keep test
-   projects `IsPackable=false`). Shared metadata can go centrally in
-   `Directory.Build.props`. See
-   [Publishing NuGet packages](#publishing-nuget-packages).
+4. **Make libraries packable.** For each project under `packages/`, set
+   `PackageId`, `Description` and `<IsPackable>true</IsPackable>` in the
+   `.csproj`; set `<IsPackable>false</IsPackable>` on test projects, test
+   helpers and everything under `examples/`. Put the shared metadata centrally
+   into `Directory.Build.props` (adapt the values):
 
-5. **Remove now-empty `apps/`/`libs/` folders** once their projects have moved.
+   ```xml
+   <PropertyGroup>
+     <Authors>Jane Doe</Authors>
+     <Copyright>Copyright (c) Jane Doe</Copyright>
+     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+     <PackageProjectUrl>https://github.com/owner/repo</PackageProjectUrl>
+     <RepositoryUrl>https://github.com/owner/repo.git</RepositoryUrl>
+     <RepositoryType>git</RepositoryType>
+     <PublishRepositoryUrl>true</PublishRepositoryUrl>
+     <PackageReadmeFile>README.md</PackageReadmeFile>
+     <IncludeSymbols>true</IncludeSymbols>
+     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+   </PropertyGroup>
+   <ItemGroup Condition="'$(IsPackable)' != 'false'">
+     <None Include="$(RepoRoot)README.md" Pack="true" PackagePath="\" Visible="false" />
+   </ItemGroup>
+   ```
 
-6. **Restore and verify.** Run `pnpm restore`, then `pnpm build`, `pnpm test`,
-   and `pnpm format` to confirm the workspace is consistent after the move.
+   - Use the SPDX `PackageLicenseExpression` for OSI-approved licenses. Do not
+     also set `PackageLicenseFile` (NuGet rejects both); a `LICENSE` file in the
+     repository root is still useful for GitHub.
+   - Do **not** add a `Microsoft.SourceLink.GitHub` package reference:
+     SourceLink is built into the .NET SDK.
+   - Optional package icon: a square 128×128 PNG (e.g. `assets/nuget-icon.png`)
+     with `<PackageIcon>icon.png</PackageIcon>` and
+     `<None Include="$(RepoRoot)assets/nuget-icon.png" Pack="true" PackagePath="\icon.png" Visible="false" />`.
+   - The README is shown on nuget.org, where relative links do not work: use
+     absolute GitHub URLs in it.
+
+5. **Set up publishing.** Nothing to change in the code: as soon as there are
+   projects under `packages/`, the release workflow packs them and pushes them
+   to nuget.org (see [Release process](#release-process)). Point the user to the
+   one-time repository setup (nuget.org trusted publishing policy, `NUGET_USER`
+   secret) in the README's _Repository setup_ section.
+
+6. **Remove now-empty `apps/`/`libs/` folders** once their projects have moved.
+
+7. **Restore and verify.** Run `pnpm restore`, then `pnpm build`, `pnpm test`,
+   `nx run-many -t pack` and `pnpm format` to confirm the workspace is
+   consistent after the move.
 
 After the conversion, create new projects in `packages/` (libraries/tests) and
 `examples/` (sample apps), not `apps/`/`libs/`.
@@ -139,8 +174,35 @@ re-declare the globally-inherited properties, and never put a `Version` on a
 
 For the publishable-library use case, every library has a `pack` target from the
 `@nx/dotnet` plugin (`nx pack <project>` or `nx run-many -t pack`) that builds a
-`.nupkg` into `dist/`. Set package metadata (`PackageId`, `Authors`,
-`Description`, …) in the `.csproj` or centrally in `Directory.Build.props`.
+`.nupkg` (and, with `IncludeSymbols`, a `.snupkg`) into `dist/packages/`. See
+step 4 of the conversion above for the package metadata. Publishing is done by
+the release workflow, never manually.
+
+## Release process
+
+Releases are fully automated by `semantic-release` (`.releaserc`) in the
+manually triggered `Release` workflow (`.github/workflows/release.yml`):
+
+1. The workflow restores, lints, builds and tests the whole workspace.
+2. Only in the publishable NuGet library layout (projects under `packages/`):
+   `NuGet/login` exchanges the GitHub OIDC token for a short-lived nuget.org API
+   key (NuGet trusted publishing — no long-lived API key secret).
+3. `semantic-release` calculates the next version from the Conventional Commits
+   since the last `vX.Y.Z` tag (`main` → release, `develop` → `-beta.N`
+   prerelease). Without any tag, the first release is always `1.0.0`; to
+   continue an existing version line, tag the corresponding commit (e.g.
+   `v3.0.0`) and push the tag before the first release.
+4. `scripts/release.sh prepare <version>` writes the version into
+   `Directory.Build.props` and — in the library layout — packs all packable
+   projects into `dist/packages`.
+5. The version bump (`Directory.Build.props`, `package.json`) and `CHANGELOG.md`
+   are committed, the tag is pushed, `scripts/release.sh publish` pushes the
+   packages to nuget.org (library layout only) and a GitHub release is created.
+
+Never edit `<Version>` in `Directory.Build.props` by hand. Use `feat:`/`fix:`
+for minor/patch releases and a `BREAKING CHANGE:` footer (or `!`) for major
+releases. Commit types like `docs`, `build`, `ci` and `chore` do not trigger a
+release on their own.
 
 ## Conventions
 
@@ -157,7 +219,20 @@ For the publishable-library use case, every library has a `pack` target from the
 - For .NET projects the `format` target runs `dotnet format` (writes fixes) and
   the `lint` target runs `dotnet format --verify-no-changes --no-restore` (fails
   if the code is not formatted). Both live in each project's `project.json`.
-- Commit messages follow
-  [Conventional Commits](https://www.conventionalcommits.org/).
+- In CI (`GITHUB_ACTIONS=true`) all compiler and analyzer warnings are treated
+  as errors (except NuGet vulnerability advisories NU1901–NU1904), so keep the
+  build warning-free locally as well.
+- The docs (`docs/`) are deployed to GitHub Pages under a base path (e.g.
+  `/<repository>`). Sidebar links in `astro.config.mjs` get the base path
+  automatically; links in content and in the home page's hero actions do not —
+  use relative links there. The docs' `lint` target checks their formatting.
+- Commit messages and PR titles follow
+  [Conventional Commits](https://www.conventionalcommits.org/) (PR titles are
+  validated by the `Lint PR` workflow). Protect `main` with a ruleset and merge
+  through pull requests (squash or rebase).
+- GitHub Actions are pinned to full commit SHAs with the version as a comment —
+  keep it that way when adding or updating actions. Do not use the
+  `pull_request_target` trigger: GitHub blocks it in public repositories by
+  default; use `pull_request`. Avoid dependency caches in the release workflow.
 - Common tasks: `pnpm build`, `pnpm test`, `pnpm lint`, `pnpm format`,
   `pnpm restore` (each maps to an `nx run-many` target).

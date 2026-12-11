@@ -9,9 +9,11 @@ A solid starting point for your new Nx based mixed .NET/JavaScript MonoRepo.
 - .NET support via the official
   [`@nx/dotnet`](https://nx.dev/docs/technologies/dotnet/introduction) plugin
   (targeting `net10.0`, centralized build output to `dist/`)
-- semantic-release
-- GitHub Actions for linting PR title with Conventional Commit rules, CI &
-  Release
+- semantic-release, including NuGet publishing via nuget.org trusted publishing
+  for the publishable-library layout
+- GitHub Actions (pinned to commit SHAs) for linting PR titles with Conventional
+  Commit rules, CI (with coverage summary), Release and deploying the docs to
+  GitHub Pages
 - Arc42 documentation template with Astro Starlight
 
 ## Prerequisites
@@ -127,12 +129,20 @@ workspace ends up inconsistent:
    If you'd rather start clean, delete the samples and scaffold fresh projects
    with the [wrapper script](#recommended-scaffold-with-the-wrapper-script).
 
-4. **Make the libraries packable** — set the NuGet metadata (`PackageId`,
-   `Authors`, `Description`, …) and `<IsPackable>true</IsPackable>` for each
-   library (keep test projects `IsPackable=false`).
+4. **Make the libraries packable** — set `PackageId`, `Description` and
+   `<IsPackable>true</IsPackable>` for each library (keep test projects and
+   examples `IsPackable=false`) and put the shared NuGet metadata (`Authors`,
+   license, repository URLs, README, symbols, …) into `Directory.Build.props`.
+   `AGENTS.md` contains a ready-to-use snippet.
 
-5. **Remove the now-empty `apps/`/`libs/` folders**, then run `pnpm restore`
-   followed by `pnpm build`, `pnpm test` and `pnpm format` to verify.
+5. **Set up publishing** — the release workflow publishes everything under
+   `packages/` automatically; only the one-time
+   [nuget.org trusted publishing](#nugetorg-trusted-publishing-publishable-library-layout-only)
+   setup is needed.
+
+6. **Remove the now-empty `apps/`/`libs/` folders**, then run `pnpm restore`
+   followed by `pnpm build`, `pnpm test`, `nx run-many -t pack` and
+   `pnpm format` to verify.
 
 > Working with an AI assistant? `AGENTS.md` documents this same conversion
 > checklist, so you can simply ask it to "convert the workspace to publishable
@@ -281,10 +291,85 @@ nx pack my-package
 nx run-many -t pack
 ```
 
-Push the resulting `.nupkg` to your feed with `dotnet nuget push`, or wire it
-into the semantic-release pipeline for automated publishing. Set package
-metadata (`PackageId`, `Authors`, `Description`, `RepositoryUrl`, …) either per
-project in the `.csproj` or centrally in the root `Directory.Build.props`.
+Set package metadata (`PackageId`, `Authors`, `Description`, `RepositoryUrl`, …)
+either per project in the `.csproj` or centrally in the root
+`Directory.Build.props` (see step 4 of the conversion in
+[`AGENTS.md`](./AGENTS.md)).
+
+You don't push packages manually: as soon as there are projects under
+`packages/`, the release workflow packs them and pushes them to nuget.org.
+
+## Releasing
+
+Run the **Release** workflow (Actions → Release → Run workflow) on `main` (or
+`develop` for `-beta.N` prereleases). It lints, builds and tests the workspace,
+then semantic-release
+
+1. calculates the next version from the Conventional Commits since the last
+   `vX.Y.Z` tag,
+2. writes it into `Directory.Build.props` (`scripts/release.sh`) and, in the
+   publishable-library layout, packs and pushes the NuGet packages,
+3. commits the version bump and `CHANGELOG.md`, tags the release and creates a
+   GitHub release.
+
+Without a previous tag the first release is `1.0.0`. To continue an existing
+version line (e.g. a package already on nuget.org), tag the commit the new
+history starts from and push the tag first, e.g.
+`git tag -a v3.0.0 <commit> -m v3.0.0 && git push origin v3.0.0`. Together with
+a `BREAKING CHANGE:` commit, the next release is then `4.0.0`.
+
+## Repository setup
+
+One-time steps after creating a repository from this template.
+
+### Release bot (GitHub App)
+
+The release pushes a commit and a tag to the protected `main` branch, which the
+default `GITHUB_TOKEN` can't do. Use a GitHub App:
+
+1. **Settings → Developer settings → GitHub Apps → New GitHub App**: any unique
+   name, homepage URL of the repository, **Webhook → Active unchecked**,
+   repository permissions **Contents**, **Issues** and **Pull requests**: _Read
+   and write_, installable **Only on this account**.
+2. Copy the **Client ID** (`Iv23li…`, not the numeric App ID) and create a
+   private key under **Credentials → Key pairs → New key**. GitHub only keeps
+   the public key; if you lose the private key, create a new one there.
+3. **Install App** on the repository (_Only select repositories_).
+4. Add the repository secrets `BOT_CLIENT_ID` (Client ID) and `BOT_PRIVATE_KEY`
+   (the whole `.pem` content incl. the `BEGIN`/`END` lines):
+
+   ```bash
+   gh secret set BOT_CLIENT_ID --body "Iv23li..."
+   gh secret set BOT_PRIVATE_KEY < path/to/key.pem
+   ```
+
+5. Add the app to the **bypass list of every ruleset that targets `main`**.
+   GitHub applies all matching rulesets, and a bypass entry only exempts the app
+   from the rules of its own ruleset — otherwise the release fails with
+   _"Changes must be made through a pull request"_.
+
+### Branch protection
+
+Protect `main` with a ruleset: require pull requests, block force-pushes and
+deletions, and require the status checks `Lint, build and test` and
+`Validate PR title`.
+
+### Docs on GitHub Pages
+
+**Settings → Pages → Build and deployment → Source: GitHub Actions**. The `Docs`
+workflow deploys the site on every push to `main` that touches `docs/` (or run
+it manually). The site URL and base path are taken from the Pages settings.
+
+### nuget.org trusted publishing (publishable-library layout only)
+
+1. On nuget.org: your user → **Trusted Publishing** → add a policy with your
+   GitHub owner, the repository name and the workflow file `release.yml` (file
+   name only). Make sure the policy may also publish **new** packages.
+2. Add the repository secret `NUGET_USER` with your nuget.org **profile name**
+   (not your email address).
+
+No NuGet API key is stored: the workflow exchanges a short-lived GitHub OIDC
+token for a 1-hour nuget.org API key.
 
 ## AI assistant support
 
