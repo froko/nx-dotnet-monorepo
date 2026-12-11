@@ -19,8 +19,37 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Repositories created from this template don't have GitHub Pages enabled yet.
+  # Skip the deployment (instead of failing) until Pages is set up.
+  check:
+    name: Check GitHub Pages
+    runs-on: ubuntu-latest
+    permissions:
+      pages: read
+    outputs:
+      enabled: ${{ steps.pages.outputs.enabled }}
+    steps:
+      - name: Check whether GitHub Pages is enabled
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          # 404 (Pages not enabled) makes gh exit non-zero
+          if ! build_type="$(gh api "repos/$REPOSITORY/pages" --jq .build_type 2>/dev/null)"; then
+            build_type=""
+          fi
+          if [[ "$build_type" == "workflow" ]]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Docs not deployed::GitHub Pages is not enabled for GitHub Actions. Enable it under Settings → Pages → Build and deployment → Source: GitHub Actions, then re-run this workflow."
+          fi
+
   build:
     name: Build docs
+    needs: check
+    if: ${{ needs.check.outputs.enabled == 'true' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -40,7 +69,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # Fails if GitHub Pages is not enabled (Settings → Pages → Source: GitHub Actions)
       - name: Configure GitHub Pages
         id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0

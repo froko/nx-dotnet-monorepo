@@ -359,6 +359,8 @@ deletions, and require the status checks `Lint, build and test` and
 **Settings → Pages → Build and deployment → Source: GitHub Actions**. The `Docs`
 workflow deploys the site on every push to `main` that touches `docs/` (or run
 it manually). The site URL and base path are taken from the Pages settings.
+Until Pages is enabled, the workflow skips the deployment with a notice instead
+of failing.
 
 ### nuget.org trusted publishing (publishable-library layout only)
 
