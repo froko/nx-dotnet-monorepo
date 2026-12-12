@@ -89,7 +89,7 @@ _\<diagram + explanation>_
 
 _\<diagram + explanation>_
 
-…
+...
 
 ### _\<Infrastructure Element n>_
 

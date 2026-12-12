@@ -80,7 +80,7 @@ _\<explanation>_
 
 _\<explanation>_
 
-…
+...
 
 ## _\<Concept n>_
 

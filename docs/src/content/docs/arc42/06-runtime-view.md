@@ -6,7 +6,7 @@ description:
 
 **Contents**
 
-The runtime view describes concrete behavior and interactions of the system’s
+The runtime view describes concrete behavior and interactions of the system's
 building blocks in form of scenarios from the following areas:
 
 - important use cases or features: how do building blocks execute them?
@@ -45,7 +45,7 @@ There are many notations for describing scenarios, e.g.
 
 - state machines
 
-- …
+- ...
 
 See [Runtime View](https://docs.arc42.org/section-6/) in the arc42
 documentation.
@@ -59,6 +59,6 @@ documentation.
 
 ## \<Runtime Scenario 2>
 
-## …
+## ...
 
 ## \<Runtime Scenario n>

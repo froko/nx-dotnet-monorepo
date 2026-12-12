@@ -17,7 +17,7 @@ outputs) from the technical context (channels, protocols, hardware).
 **Motivation**
 
 The domain interfaces and technical interfaces to communication partners are
-among your system’s most critical aspects. Make sure that you completely
+among your system's most critical aspects. Make sure that you completely
 understand them.
 
 **Form**
@@ -35,7 +35,7 @@ documentation.
 
 **Contents**
 
-Specification of **all** communication partners (users, IT-systems, …) with
+Specification of **all** communication partners (users, IT-systems, ...) with
 explanations of domain specific inputs and outputs or interfaces. Optionally you
 can add domain specific formats or communication protocols.
 
