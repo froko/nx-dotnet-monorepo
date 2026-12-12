@@ -1,5 +1,7 @@
 ---
 title: Deployment View
+description:
+  Technical infrastructure and the mapping of building blocks onto it.
 ---
 
 **Content**
@@ -63,17 +65,14 @@ section of arc42 for all relevant environments.
 
 **_\<Overview Diagram>_**
 
-Motivation
+Motivation  
+_\<explanation in text form>_
 
-: _\<explanation in text form>_
+Quality and/or Performance Features  
+_\<explanation in text form>_
 
-Quality and/or Performance Features
-
-: _\<explanation in text form>_
-
-Mapping of Building Blocks to Infrastructure
-
-: _\<description of the mapping>_
+Mapping of Building Blocks to Infrastructure  
+_\<description of the mapping>_
 
 ## Infrastructure Level 2
 
@@ -90,7 +89,7 @@ _\<diagram + explanation>_
 
 _\<diagram + explanation>_
 
-...
+…
 
 ### _\<Infrastructure Element n>_
 

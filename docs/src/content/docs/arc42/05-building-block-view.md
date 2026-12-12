@@ -1,5 +1,8 @@
 ---
 title: Building Block View
+description:
+  Static decomposition of the system into building blocks and their
+  dependencies.
 ---
 
 **Content**
@@ -7,8 +10,8 @@ title: Building Block View
 The building block view shows the static decomposition of the system into
 building blocks (modules, components, subsystems, classes, interfaces, packages,
 libraries, frameworks, layers, partitions, tiers, functions, macros, operations,
-data structures, ...) as well as their dependencies (relationships,
-associations, ...)
+data structures, …) as well as their dependencies (relationships, associations,
+…)
 
 This view is mandatory for every architecture documentation. In analogy to a
 house this is the _floor plan_.
@@ -51,6 +54,7 @@ white box template. It contains
 
 - black box descriptions of the contained building blocks. For these we offer
   you alternatives:
+
   - use _one_ table for a short and pragmatic overview of all contained building
     blocks and their interfaces
 
@@ -69,17 +73,14 @@ white box template. It contains
 
 **_\<Overview Diagram>_**
 
-Motivation
+Motivation  
+_\<text explanation>_
 
-: _\<text explanation>_
+Contained Building Blocks  
+_\<Description of contained building block (black boxes)>_
 
-Contained Building Blocks
-
-: _\<Description of contained building block (black boxes)>_
-
-Important Interfaces
-
-: _\<Description of important interfaces>_
+Important Interfaces  
+_\<Description of important interfaces>_
 
 Insert your explanations of black boxes from level 1:
 
@@ -105,7 +106,7 @@ Here you describe \<black box 1> according the the following black box template:
   interfaces may include qualities and performance characteristics.
 
 - (Optional) Quality-/Performance characteristics of the black box,
-  e.g.availability, run time behavior, ....
+  e.g.availability, run time behavior, ….
 
 - (Optional) directory/file location
 
@@ -135,7 +136,7 @@ _\<black box template>_
 
 ### \<Name interface 1>
 
-...
+…
 
 ### \<Name interface m>
 
@@ -151,7 +152,7 @@ out normal, simple, boring or standardized parts of your system
 
 ### White Box _\<building block 1>_
 
-...describes the internal structure of _building block 1_.
+…describes the internal structure of _building block 1_.
 
 _\<white box template>_
 
@@ -159,7 +160,7 @@ _\<white box template>_
 
 _\<white box template>_
 
-...
+…
 
 ### White Box _\<building block m>_
 

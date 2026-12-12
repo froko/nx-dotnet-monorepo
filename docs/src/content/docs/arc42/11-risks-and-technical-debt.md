@@ -1,5 +1,6 @@
 ---
-title: Risks and Technical Depts
+title: Risks and Technical Debts
+description: Known technical risks and technical debt, ordered by priority.
 ---
 
 **Contents**
@@ -8,7 +9,7 @@ A list of identified technical risks or technical debts, ordered by priority
 
 **Motivation**
 
-"Risk management is project management for grown-ups" (Tim Lister, Atlantic
+“Risk management is project management for grown-ups” (Tim Lister, Atlantic
 Systems Guild.)
 
 This should be your motto for systematic detection and evaluation of risks and

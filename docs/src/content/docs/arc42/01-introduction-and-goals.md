@@ -1,5 +1,7 @@
 ---
 title: Introduction and Goals
+description:
+  Requirements, quality goals and stakeholders that drive the architecture.
 ---
 
 Describes the relevant requirements and the driving forces that software
@@ -45,21 +47,22 @@ documentation.
 
 The top three (max five) quality goals for the architecture whose fulfillment is
 of highest importance to the major stakeholders. We really mean quality goals
-for the architecture. Don't confuse them with project goals. They are not
+for the architecture. Don’t confuse them with project goals. They are not
 necessarily identical.
 
 Consider this overview of potential topics (based upon the ISO 25010 standard):
 
-![Categories of Quality Requirements](../../../assets/01_2_iso-25010-topics-EN.drawio.png)
+![Categories of Quality
+Requirements](../../../assets/01_2_iso-25010-topics-EN.drawio.png)
 
 **Motivation**
 
 You should know the quality goals of your most important stakeholders, since
 they will influence fundamental architectural decisions. Make sure to be very
 concrete about these qualities, avoid buzzwords. If you as an architect do not
-know how the quality of your work will be judged...
+know how the quality of your work will be judged…
 
-::: formalpara-title **Form** :::
+**Form**
 
 A table with quality goals and concrete scenarios, ordered by priorities
 
@@ -92,7 +95,8 @@ work and its results.
 Table with role names, person names, and their expectations with respect to the
 architecture and its documentation.
 
-| Role/Name   | Contact        | Expectations       |
-| ----------- | -------------- | ------------------ |
-| _\<Role-1>_ | _\<Contact-1>_ | _\<Expectation-1>_ |
-| _\<Role-2>_ | _\<Contact-2>_ | _\<Expectation-2>_ |
+| Role/Name | Contact | Expectations |
+| :-------- | :------ | :----------- |
+|           |         |              |
+|           |         |              |
+|           |         |              |

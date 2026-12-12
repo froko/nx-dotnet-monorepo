@@ -1,5 +1,8 @@
 ---
-title: Architecture Contraints
+title: Architecture Constraints
+description:
+  Technical, organizational and conventional constraints that limit design and
+  implementation decisions.
 ---
 
 **Contents**

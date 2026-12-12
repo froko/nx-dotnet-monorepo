@@ -1,5 +1,8 @@
 ---
 title: Cross-cutting Concepts
+description:
+  Overall regulations and solution ideas that are relevant across multiple
+  building blocks.
 ---
 
 **Content**
@@ -55,7 +58,7 @@ A potential (but not mandatory) structure for this section could be:
 
 - Architecture and design patterns
 
-- \"Under-the-hood\"
+- "Under-the-hood"
 
 - development concepts
 
@@ -64,7 +67,8 @@ A potential (but not mandatory) structure for this section could be:
 Note: it might be difficult to assign individual concepts to one specific topic
 on this list.
 
-![Possible topics for crosscutting concepts](../../../assets/08-Crosscutting-Concepts-Structure-EN.png)
+![Possible topics for crosscutting
+concepts](../../../assets/08-Crosscutting-Concepts-Structure-EN.png)
 
 See [Concepts](https://docs.arc42.org/section-8/) in the arc42 documentation.
 
@@ -76,7 +80,7 @@ _\<explanation>_
 
 _\<explanation>_
 
-...
+…
 
 ## _\<Concept n>_
 

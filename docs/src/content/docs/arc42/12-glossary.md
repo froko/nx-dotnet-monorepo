@@ -1,5 +1,8 @@
 ---
 title: Glossary
+description:
+  Definitions of the important domain and technical terms used in the
+  documentation.
 ---
 
 **Contents**
