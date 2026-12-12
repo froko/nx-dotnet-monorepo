@@ -18,7 +18,6 @@ multi-language teams.
 You should clearly define your terms, so that all stakeholders
 
 - have an identical understanding of these terms
-
 - do not use synonyms and homonyms
 
 A table with columns \<Term> and \<Definition>.

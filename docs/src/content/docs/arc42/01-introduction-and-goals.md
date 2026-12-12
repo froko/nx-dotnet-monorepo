@@ -8,13 +8,9 @@ Describes the relevant requirements and the driving forces that software
 architects and development team must consider. These include
 
 - underlying business goals,
-
 - essential features,
-
 - essential functional requirements,
-
 - quality goals for the architecture and
-
 - relevant stakeholders and their expectations
 
 ## Requirements Overview
@@ -52,8 +48,7 @@ necessarily identical.
 
 Consider this overview of potential topics (based upon the ISO 25010 standard):
 
-![Categories of Quality
-Requirements](../../../assets/01_2_iso-25010-topics-EN.drawio.png)
+![Categories of Quality Requirements](../../../assets/01_2_iso-25010-topics-EN.drawio.png)
 
 **Motivation**
 
@@ -74,13 +69,9 @@ Explicit overview of stakeholders of the system, i.e. all person, roles or
 organizations that
 
 - should know the architecture
-
 - have to be convinced of the architecture
-
 - have to work with the architecture or with code
-
 - need the documentation of the architecture for their work
-
 - have to come up with decisions about the system or its development
 
 **Motivation**
