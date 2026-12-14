@@ -15,6 +15,8 @@ A solid starting point for your new Nx based mixed .NET/JavaScript MonoRepo.
   Commit rules, CI (with coverage summary), Release and deploying the docs to
   GitHub Pages
 - Arc42 documentation template with Astro Starlight
+- AI assistant skills for writing ADRs, concept pages and keeping the arc42
+  documentation in sync (see [Documentation skills](#documentation-skills))
 
 ## Prerequisites
 
@@ -389,6 +391,41 @@ without committing tool-specific config to the repo:
   symlink) locally if you use it.
 - **GitHub Copilot** reads `.github/copilot-instructions.md` — point it at
   `AGENTS.md` the same way.
+
+### Documentation skills
+
+The repository ships four assistant skills in
+[`.claude/skills/`](./.claude/skills). Both Claude Code and OpenCode read this
+folder, so the skills work in either tool without further setup. They help to
+keep the documentation site in `docs/` consistent with the code:
+
+| Skill                      | Use it to                                                                                                                                         |
+| :------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `grill-me-with-docs`       | Stress-test a feature or architecture proposal against the existing arc42 chapters, ADRs, concepts and code, then write the agreed documentation. |
+| `adr-write`                | Create, update or supersede an Architecture Decision Record and keep arc42 chapter 09, the glossary and the sidebar in sync.                      |
+| `arc42-sync`               | Audit the arc42 chapters against the actual projects, build configuration and ADRs and fix documentation drift.                                   |
+| `starlight-concept-writer` | Write or update an evergreen concept page for a domain entity, mental model or cross-cutting pattern.                                             |
+
+A typical flow is to start with `grill-me-with-docs` for a new design: it
+challenges the proposal and, once the design is agreed, writes the resulting
+ADRs, arc42 updates and concept pages. Use `adr-write` and
+`starlight-concept-writer` directly when the decision or concept is already
+clear. Run `arc42-sync` after adding or moving projects or changing the CI
+setup, and before a release.
+
+The skills write to these places in `docs/src/content/docs/`:
+
+| Folder       | Content                                                                                        |
+| :----------- | :--------------------------------------------------------------------------------------------- |
+| `arc42/`     | The twelve arc42 chapters, numbered `01-introduction-and-goals.md` to `12-glossary.md`.        |
+| `decisions/` | One ADR per decision, named `NNNN-short-title.md` (see its `index.md` for the conventions).    |
+| `concepts/`  | Evergreen concept pages that explain an idea independently of a single decision or a tutorial. |
+
+The skills are plain Markdown files with a short frontmatter, so you can ask an
+assistant to run one by name (e.g. "use the `adr-write` skill to record the
+decision to use Central Package Management") or adapt them to your project.
+Diagrams in the documentation are written as fenced `plantuml` code blocks,
+which the docs site renders through a local remark plugin.
 
 ### Generating richer configuration with Nx
 
