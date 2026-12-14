@@ -1,5 +1,8 @@
 ---
-title: Solution Strategy
+title: System Scope and Context
+description:
+  Business and technical context that delimits the system from its communication
+  partners.
 ---
 
 **Contents**
@@ -22,7 +25,6 @@ understand them.
 Various options:
 
 - Context diagrams
-
 - Lists of communication partners and their interfaces.
 
 See [Context and Scope](https://docs.arc42.org/section-3/) in the arc42

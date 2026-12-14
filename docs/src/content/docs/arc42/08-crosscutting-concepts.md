@@ -1,5 +1,8 @@
 ---
 title: Cross-cutting Concepts
+description:
+  Overall regulations and solution ideas that are relevant across multiple
+  building blocks.
 ---
 
 **Content**
@@ -10,14 +13,10 @@ are often related to multiple building blocks. They can include many different
 topics, such as
 
 - models, especially domain models
-
 - architecture or design patterns
-
 - rules for using specific technology
-
 - principal, often technical decisions of an overarching (= cross-cutting)
   nature
-
 - implementation rules
 
 **Motivation**
@@ -34,12 +33,9 @@ security or safety.
 The form can be varied:
 
 - concept papers with any kind of structure
-
 - cross-cutting model excerpts or scenarios using notations of the architecture
   views
-
 - sample implementations, especially for technical concepts
-
 - reference to typical usage of standard frameworks (e.g. using Hibernate for
   object/relational mapping)
 
@@ -48,17 +44,11 @@ The form can be varied:
 A potential (but not mandatory) structure for this section could be:
 
 - Domain concepts
-
 - User Experience concepts (UX)
-
 - Safety and security concepts
-
 - Architecture and design patterns
-
-- \"Under-the-hood\"
-
+- "Under-the-hood"
 - development concepts
-
 - operational concepts
 
 Note: it might be difficult to assign individual concepts to one specific topic

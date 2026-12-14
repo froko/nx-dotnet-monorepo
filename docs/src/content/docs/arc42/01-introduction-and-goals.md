@@ -1,18 +1,16 @@
 ---
 title: Introduction and Goals
+description:
+  Requirements, quality goals and stakeholders that drive the architecture.
 ---
 
 Describes the relevant requirements and the driving forces that software
 architects and development team must consider. These include
 
 - underlying business goals,
-
 - essential features,
-
 - essential functional requirements,
-
 - quality goals for the architecture and
-
 - relevant stakeholders and their expectations
 
 ## Requirements Overview
@@ -59,7 +57,7 @@ they will influence fundamental architectural decisions. Make sure to be very
 concrete about these qualities, avoid buzzwords. If you as an architect do not
 know how the quality of your work will be judged...
 
-::: formalpara-title **Form** :::
+**Form**
 
 A table with quality goals and concrete scenarios, ordered by priorities
 
@@ -71,13 +69,9 @@ Explicit overview of stakeholders of the system, i.e. all person, roles or
 organizations that
 
 - should know the architecture
-
 - have to be convinced of the architecture
-
 - have to work with the architecture or with code
-
 - need the documentation of the architecture for their work
-
 - have to come up with decisions about the system or its development
 
 **Motivation**
@@ -92,7 +86,8 @@ work and its results.
 Table with role names, person names, and their expectations with respect to the
 architecture and its documentation.
 
-| Role/Name   | Contact        | Expectations       |
-| ----------- | -------------- | ------------------ |
-| _\<Role-1>_ | _\<Contact-1>_ | _\<Expectation-1>_ |
-| _\<Role-2>_ | _\<Contact-2>_ | _\<Expectation-2>_ |
+| Role/Name | Contact | Expectations |
+| :-------- | :------ | :----------- |
+|           |         |              |
+|           |         |              |
+|           |         |              |

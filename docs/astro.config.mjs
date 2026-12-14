@@ -38,41 +38,45 @@ export default defineConfig({
           items: [
             {
               label: 'Introduction and Goals',
-              link: '/arc42/introduction-and-goals',
+              link: '/arc42/01-introduction-and-goals',
             },
             {
               label: 'Architecture Constraints',
-              link: '/arc42/architecture-constraints',
+              link: '/arc42/02-constraints',
             },
             {
               label: 'System Scope and Context',
-              link: '/arc42/system-scope-and-context',
+              link: '/arc42/03-context-and-scope',
             },
-            { label: 'Solution Strategy', link: '/arc42/solution-strategy' },
+            { label: 'Solution Strategy', link: '/arc42/04-solution-strategy' },
             {
               label: 'Building Block View',
-              link: '/arc42/building-block-view',
+              link: '/arc42/05-building-block-view',
             },
-            { label: 'Runtime View', link: '/arc42/runtime-view' },
-            { label: 'Deployment View', link: '/arc42/deployment-view' },
+            { label: 'Runtime View', link: '/arc42/06-runtime-view' },
+            { label: 'Deployment View', link: '/arc42/07-deployment-view' },
             {
               label: 'Cross-cutting Concepts',
-              link: '/arc42/cross-cutting-concepts',
+              link: '/arc42/08-crosscutting-concepts',
             },
             {
               label: 'Architecture Decisions',
-              link: '/arc42/architecture-decisions',
+              link: '/arc42/09-architecture-decisions',
             },
             {
               label: 'Quality Requirements',
-              link: '/arc42/quality-requirements',
+              link: '/arc42/10-quality-requirements',
             },
             {
-              label: 'Risks and Technical Depts',
-              link: '/arc42/risks-and-technical-depts',
+              label: 'Risks and Technical Debts',
+              link: '/arc42/11-risks-and-technical-debt',
             },
-            { label: 'Glossary', link: '/arc42/glossary' },
+            { label: 'Glossary', link: '/arc42/12-glossary' },
           ],
+        },
+        {
+          label: 'Decisions',
+          items: [{ autogenerate: { directory: 'decisions' } }],
         },
         {
           label: 'Concepts',

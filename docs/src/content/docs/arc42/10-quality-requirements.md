@@ -1,5 +1,8 @@
 ---
 title: Quality Requirements
+description:
+  Quality requirements and quality scenarios that the architecture has to
+  fulfil.
 ---
 
 **Content**
@@ -36,9 +39,8 @@ number of quality requirements.
 
 The quality tree is a high-level overview of the quality goals and requirements:
 
-- tree-like refinement of the term \"quality\". Use \"quality\" or
-  \"usefulness\" as a root
-
+- tree-like refinement of the term "quality". Use "quality" or "usefulness" as a
+  root
 - a mind map with quality categories as main branches
 
 In any case the tree should include links to the scenarios of the following
@@ -60,7 +62,6 @@ For architects, two kinds of scenarios are important:
   describe the system's runtime reaction to a certain stimulus. This also
   includes scenarios that describe the system's efficiency or performance.
   Example: The system reacts to a user's request within one second.
-
 - Change scenarios describe a modification of the system or of its immediate
   environment. Example: Additional functionality is implemented or requirements
   for a quality attribute change.

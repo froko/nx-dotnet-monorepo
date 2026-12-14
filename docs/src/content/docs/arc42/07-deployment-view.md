@@ -1,5 +1,7 @@
 ---
 title: Deployment View
+description:
+  Technical infrastructure and the mapping of building blocks onto it.
 ---
 
 **Content**
@@ -9,7 +11,6 @@ The deployment view describes:
 1.  technical infrastructure used to execute your system, with infrastructure
     elements like geographical locations, environments, computers, processors,
     channels and net topologies as well as other infrastructure elements and
-
 2.  mapping of (software) building blocks to that infrastructure elements.
 
 Often systems are executed in different environments, e.g. development
@@ -37,7 +38,6 @@ one can zoom into this black box using additional deployment diagrams:
 
 - UML offers deployment diagrams to express that view. Use it, probably with
   nested diagrams, when your infrastructure is more complex.
-
 - When your (hardware) stakeholders prefer other kinds of diagrams rather than a
   deployment diagram, let them use any kind that is able to show nodes and
   channels of the infrastructure.
@@ -51,11 +51,8 @@ Describe (usually in a combination of diagrams, tables, and text):
 
 - distribution of a system to multiple locations, environments, computers,
   processors, .., as well as physical connections between them
-
 - important justifications or motivations for this deployment structure
-
 - quality and/or performance features of this infrastructure
-
 - mapping of software artifacts to elements of this infrastructure
 
 For multiple environments or alternative deployments please copy and adapt this
@@ -63,17 +60,14 @@ section of arc42 for all relevant environments.
 
 **_\<Overview Diagram>_**
 
-Motivation
+Motivation  
+_\<explanation in text form>_
 
-: _\<explanation in text form>_
+Quality and/or Performance Features  
+_\<explanation in text form>_
 
-Quality and/or Performance Features
-
-: _\<explanation in text form>_
-
-Mapping of Building Blocks to Infrastructure
-
-: _\<description of the mapping>_
+Mapping of Building Blocks to Infrastructure  
+_\<description of the mapping>_
 
 ## Infrastructure Level 2
 

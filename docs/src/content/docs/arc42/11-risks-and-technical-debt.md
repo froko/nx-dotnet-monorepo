@@ -1,5 +1,6 @@
 ---
-title: Risks and Technical Depts
+title: Risks and Technical Debts
+description: Known technical risks and technical debt, ordered by priority.
 ---
 
 **Contents**
