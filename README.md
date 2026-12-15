@@ -134,8 +134,37 @@ workspace ends up inconsistent:
 4. **Make the libraries packable** — set `PackageId`, `Description` and
    `<IsPackable>true</IsPackable>` for each library (keep test projects and
    examples `IsPackable=false`) and put the shared NuGet metadata (`Authors`,
-   license, repository URLs, README, symbols, …) into `Directory.Build.props`.
-   `AGENTS.md` contains a ready-to-use snippet.
+   license, repository URLs, README, symbols, …) into `Directory.Build.props`
+   (adapt the values):
+
+   ```xml
+   <PropertyGroup>
+     <Authors>Jane Doe</Authors>
+     <Copyright>Copyright (c) Jane Doe</Copyright>
+     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+     <PackageProjectUrl>https://github.com/owner/repo</PackageProjectUrl>
+     <RepositoryUrl>https://github.com/owner/repo.git</RepositoryUrl>
+     <RepositoryType>git</RepositoryType>
+     <PublishRepositoryUrl>true</PublishRepositoryUrl>
+     <PackageReadmeFile>README.md</PackageReadmeFile>
+     <IncludeSymbols>true</IncludeSymbols>
+     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+   </PropertyGroup>
+   <ItemGroup Condition="'$(IsPackable)' != 'false'">
+     <None Include="$(RepoRoot)README.md" Pack="true" PackagePath="\" Visible="false" />
+   </ItemGroup>
+   ```
+
+   - Use the SPDX `PackageLicenseExpression` for OSI-approved licenses and don't
+     also set `PackageLicenseFile` (NuGet rejects both). A `LICENSE` file in the
+     repository root is still useful for GitHub.
+   - Don't add a `Microsoft.SourceLink.GitHub` package reference: SourceLink is
+     built into the .NET SDK.
+   - Optional package icon: a square 128×128 PNG (e.g. `assets/nuget-icon.png`)
+     with `<PackageIcon>icon.png</PackageIcon>` and
+     `<None Include="$(RepoRoot)assets/nuget-icon.png" Pack="true" PackagePath="\icon.png" Visible="false" />`.
+   - The README is shown on nuget.org, where relative links don't work: use
+     absolute GitHub URLs in it.
 
 5. **Set up publishing** — the release workflow publishes everything under
    `packages/` automatically; only the one-time
@@ -146,7 +175,7 @@ workspace ends up inconsistent:
    followed by `pnpm build`, `pnpm test`, `nx run-many -t pack` and
    `pnpm format` to verify.
 
-> Working with an AI assistant? `AGENTS.md` documents this same conversion
+> Working with an AI assistant? `AGENTS.md` contains a condensed version of this
 > checklist, so you can simply ask it to "convert the workspace to publishable
 > NuGet libraries".
 
@@ -295,8 +324,8 @@ nx run-many -t pack
 
 Set package metadata (`PackageId`, `Authors`, `Description`, `RepositoryUrl`, …)
 either per project in the `.csproj` or centrally in the root
-`Directory.Build.props` (see step 4 of the conversion in
-[`AGENTS.md`](./AGENTS.md)).
+`Directory.Build.props` (see step 4 of the
+[conversion](#converting-from-the-application-layout)).
 
 You don't push packages manually: as soon as there are projects under
 `packages/`, the release workflow packs them and pushes them to nuget.org.
@@ -379,18 +408,21 @@ token for a 1-hour nuget.org API key.
 
 This template ships with a vendor-neutral [`AGENTS.md`](./AGENTS.md) instead of
 settings for any specific tool. It follows the [AGENTS.md](https://agents.md)
-convention and is read automatically by several assistants (OpenCode, Cursor,
-Aider, Gemini CLI, and others), telling them — among other things — to scaffold
-new .NET projects with `scripts/new-dotnet-project.sh` so every project gets the
-shared Nx targets.
+convention and tells agents — among other things — which commands to run and to
+scaffold new .NET projects with `scripts/new-dotnet-project.sh` so every project
+gets the shared Nx targets.
 
-Assistants that look for their own instruction file can reuse `AGENTS.md`
-without committing tool-specific config to the repo:
+Many assistants read `AGENTS.md` out of the box, among them OpenAI Codex, GitHub
+Copilot's coding agent, VS Code, Cursor, Windsurf, Zed, Junie, opencode and
+Jules (see the full list on [agents.md](https://agents.md)). Others need a small
+local setting, which you can add without committing tool-specific config to the
+repo:
 
 - **Claude Code** reads `CLAUDE.md` — add one containing `@AGENTS.md` (or a
-  symlink) locally if you use it.
-- **GitHub Copilot** reads `.github/copilot-instructions.md` — point it at
-  `AGENTS.md` the same way.
+  symlink to `AGENTS.md`).
+- **Aider** — add `read: AGENTS.md` to `.aider.conf.yml`.
+- **Gemini CLI** — set `{ "context": { "fileName": "AGENTS.md" } }` in
+  `.gemini/settings.json`.
 
 ### Documentation skills
 
